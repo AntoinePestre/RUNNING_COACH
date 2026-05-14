@@ -1,0 +1,61 @@
+EF:
+  Allure:
+    FC: "Z2" #75% FCM
+    VMA: "65% VMA"
+  Longueur: # on choisit Time ou Distance et la longueur aléatoirement
+    Time: [45, 50, 55, 60, 65, 70, 75] #pour 5K <= 60, pour 10K <= 65, pour Semi <= 70
+    Distance: [7, 8, 9, 10, 11, 12, 13] #pour 5K <= 10, pour 10K <= 11, pour Semi <= 12
+Specifique: 
+  Pre: 
+    Allure: "Z2" 
+    Longueur: "2km"
+  Core: # On fait toute les combinaison de Répetition*Longueur en faiseant du progressif (1*1k, 2*1k, 1*2K, 3*1k, 4*1K, 2*2K,...)
+    Repetitions: [1, 2, 3, 4, 5] #pour Marathon <= 2, pour Semi <= 3, pour 10K <= 4
+    Longueur:
+      Time: [5, 10, 20, 40, 80] #pour 5K <= 10, pour 10K <= 20, pour Semi <= 40
+      Distance: [1, 2, 4, 8, 16] #pour 5K <= 2, pour 10K <= 4, pour Semi <= 8
+    Allure: ["92%VMA", "88%VMA", "80-82.5%VMA", "73-78%VMA"] #5K, 10K, Semi, Marathon
+    Recuperation: "75% VMA (70% si allure Marathon)" #Longueur=Longueur_spec*X, X=[1, 0.5, 0.25, 0.125] #5K, 10K, Semi, Marathon 
+  Post: 
+    Allure: "65% VMA"
+    Longueur: ">=2km" #La sortie doit faire plus de 10km
+Seuil:
+  Pre: 
+    Allure: "Z2" 
+    Longueur: "1km"
+  Core: # On fait toute les combinaison de Répetition*Longueur en faiseant du progressif (1*1k, 2*1k, 1*2K, 3*1k, 4*1K, 2*2K,...)
+    Repetitions: [1, 2, 3, 4, 5] 
+    Longueur:
+      Time: [5, 10, 15, 20, 25] #Max 5rep 4rep, 3rep, 2rep, 1rep
+      Distance: [1, 2, 3, 4, 5] #Max 5rep 4rep, 3rep, 2rep, 1rep
+    Allure: "90%VMA"
+    Recuperation: "70% VMA" #Longueur = 5' ou 1km
+  Post: 
+    Allure: "65% VMA"
+    Longueur: "1km" 
+Fractionné: 
+  Pre: 
+    Allure: "Z2" 
+    Longueur: "1km"
+  Core: #nb_rep entre Repetitions_min[i] et Repetitions_max[i], Longueur[i], Allure[i]
+    Repetitions_min: [12, 9, 7, 6] # [9, 7, 5, 4] [6, 5, 4, 3]
+    Repetitions_max: [20, 15, 11, 9] # [15, 11, 8, 7] [10, 8, 6, 5]
+    Series: [1, 2, 3] # Commencer à 1 serie, puis 2, puis 3. 
+    Longueur:
+      Time: [0.5, 1, 1.5, 2] 
+      Distance: [0.1, 0.2, 0.3, 0.4] 
+    Allure: [110%VMA, 105%VMA, 100%VMA, 95%VMA] 
+    Recuperation: "65% VMA" #Longueur = Longueur_spec
+  Post: 
+    Allure: "65% VMA"
+    Longueur: "1km" 
+Progressif:
+Tests:
+  Pre: 
+    Allure: "Z2" 
+    Longueur: "1km"
+  Spec: "Distance de 1 à Marathon, allure prédit pour cette Distance (voir mieux si possible)"
+  Post: 
+    Allure: "65% VMA"
+    Longueur: "1km"
+

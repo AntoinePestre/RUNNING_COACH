@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "RUNNING_COACH"
+dynamic = ["version"]
+authors = [
+  { name="Antoine Pestre", email="antpes@wanadoo.fr" },
+]
+description = "Running coach app"
+readme = "README.md"
+requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+dependencies = [
+  "matplotlib",
+  "scipy",
+  "numpy",
+  "pytest-cov",
+  "ruamel.yaml",
+]
+
+[project.scripts]
+project_0 = "RUNNING_COACH.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "RUNNING_COACH.__version__" }
+
+# [project.urls]
+# Homepage = "https://github.com/pypa/sampleproject"
+# Issues = "https://github.com/pypa/sampleproject/issues"
