@@ -96,7 +96,7 @@ def test_add_data_from_run(create_dummy_database):
     assert runner_database.VMA == 13.0
 
     # Test addading new data and saving to database
-    runner_test = hst.add_data_from_run(Name="John",date="4-1-2026",Save=True,
+    runner_test = hst.add_data_from_run(Name="database_John.yaml",date="4-1-2026",Save=True,
                                         Lactate_threshold=180,
                                         FC_run=190,Pace_run=time.Time(minutes=4, seconds=30),type_run="Seuil")
     assert runner_test.FCMax == 200
@@ -108,10 +108,17 @@ def test_add_data_from_run(create_dummy_database):
     dict_tmp = hst._yaml2dict("database_John.yaml")
     assert dict_tmp["Time"]["4-1-2026"]["Run_type"] == "Seuil"
 
+    # Test adding VO2Max data
+    runner_test = hst.add_data_from_run(Name="John",date=None,Save=False,
+                                        VO2Max=56)
+    assert runner_test.VO2Max == 56
+
 
 def test_extract_data(create_dummy_database):
     VMA_list = hst.extract_data("John","Vma")
     assert VMA_list == [15, 14, 13]
+    VO2_list = hst.extract_data("database_John.yaml","VO2Max")
+    assert VO2_list == [52.5, 49, 45.5]
 
 
 @pytest.fixture

@@ -59,6 +59,12 @@ def test_prediction():
     assert int(Pace.minutes) == 4 and int(Pace.seconds) == 25
     assert int(Duration.minutes) == 44 and int(Duration.seconds) == 19
 
+    # Test prediction with gain elevation
+    Speed, Pace, Duration = Runner1.prediction(distance=10_000, Dplus=500)
+    assert Speed == 8.636116840626 
+    assert int(Pace.minutes) == 6 and int(Pace.seconds) == 56
+    assert int(Duration.hours) == 1 and int(Duration.minutes) == 9 and int(Duration.seconds) == 28
+
 def test_FC_zones():
     # Test zones de FC
     Runner1 = runner.Runner(Name="John Wick", Vma=15.1, FCMax=200)
