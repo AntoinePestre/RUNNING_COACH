@@ -245,7 +245,7 @@ def extract_data(
     :return: list of quantities found in the database
     """
 
-    if quantity not in saved_data:
+    if quantity not in saved_data + ["date"]:
         raise KeyError(f"The quantity {quantity} cannot be accessed from database. "
                        f"Only {saved_data} are availables.")
     # Extract database filename et Runner name
